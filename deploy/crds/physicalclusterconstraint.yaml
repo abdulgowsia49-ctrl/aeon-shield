@@ -1,0 +1,221 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: physicalclusterconstraints.aeonshield.io
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.13.0
+spec:
+  group: aeonshield.io
+  names:
+    kind: PhysicalClusterConstraint
+    listKind: PhysicalClusterConstraintList
+    plural: physicalclusterconstraints
+    singular: physicalclusterconstraint
+    shortNames:
+      - pcc
+    categories:
+      - aeonshield
+  scope: Cluster
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          description: >-
+            PhysicalClusterConstraint defines the physical safety envelope
+            for workload scheduling in Aeon-Shield managed clusters.
+          properties:
+            apiVersion:
+              type: string
+            kind:
+              type: string
+            metadata:
+              type: object
+            spec:
+              type: object
+              required:
+                - electrical
+                - thermal
+              properties:
+                electrical:
+                  type: object
+                  description: Electrical grid constraints.
+                  properties:
+                    maxDIDT:
+                      type: number
+                      format: double
+                      description: >-
+                        Maximum rate of change of current (dI/dt) in Amperes
+                        per second. Default: 50.0 A/s.
+                      minimum: 0
+                      maximum: 500
+                      default: 50.0
+                    minCosTheta:
+                      type: number
+                      format: double
+                      description: >-
+                        Minimum displacement power factor cos(θ).
+                        Default: 0.90.
+                      minimum: 0
+                      maximum: 1.0
+                      default: 0.90
+                    maxTHD:
+                      type: number
+                      format: double
+                      description: >-
+                        Maximum Total Harmonic Distortion percentage.
+                        Default: 5.0%.
+                      minimum: 0
+                      maximum: 100
+                      default: 5.0
+                    maxQMVAR:
+                      type: number
+                      format: double
+                      description: >-
+                        Maximum reactive power in MVAR. Default: 25.0 MVAR.
+                      minimum: 0
+                      maximum: 1000
+                      default: 25.0
+                    nominalVoltage:
+                      type: number
+                      format: double
+                      description: Nominal line voltage in Volts.
+                      default: 132800.0
+                    frequency:
+                      type: number
+                      format: double
+                      description: Nominal grid frequency in Hz.
+                      default: 50.0
+                thermal:
+                  type: object
+                  description: Thermal and power constraints.
+                  properties:
+                    maxTempC:
+                      type: number
+                      format: double
+                      description: >-
+                        Maximum junction temperature in Celsius.
+                      minimum: 0
+                      maximum: 200
+                      default: 95.0
+                    maxDtjDt:
+                      type: number
+                      format: double
+                      description: >-
+                        Maximum |dTj/dt| temperature rate of change in °C/min.
+                      minimum: 0
+                      maximum: 50
+                      default: 1.5
+                    prepumpDurationS:
+                      type: number
+                      format: double
+                      description: >-
+                        Duration of hydraulic pre-pump phase in seconds.
+                      default: 2.0
+                    preheatTargetC:
+                      type: number
+                      format: double
+                      description: >-
+                        Target temperature for pre-heat phase in Celsius.
+                      default: 70.0
+                    coolingRateMax:
+                      type: number
+                      format: double
+                      description: >-
+                        Maximum cooling rate clamp in °C/min.
+                      default: 1.5
+                    emergencyTempC:
+                      type: number
+                      format: double
+                      description: >-
+                        Emergency shutdown temperature in Celsius.
+                      default: 105.0
+                power:
+                  type: object
+                  description: Power budget constraints.
+                  properties:
+                    maxNodePowerW:
+                      type: integer
+                      description: Maximum power per node in Watts.
+                      minimum: 0
+                      default: 50000
+                    cpuPL1W:
+                      type: integer
+                      description: CPU package PL1 (sustained) limit in Watts.
+                      default: 125
+                    cpuPL2W:
+                      type: integer
+                      description: CPU package PL2 (burst) limit in Watts.
+                      default: 250
+                    gpuPowerLimitW:
+                      type: integer
+                      description: Per-GPU power limit in Watts.
+                      default: 300
+                nodeSelector:
+                  type: object
+                  description: >-
+                    Optional label selector to apply constraints to specific
+                    nodes. Uses standard Kubernetes label matching.
+                  additionalProperties:
+                    type: string
+            status:
+              type: object
+              properties:
+                activeNodes:
+                  type: integer
+                  description: Number of nodes currently under this constraint.
+                violationCount:
+                  type: integer
+                  description: Total constraint violations detected.
+                lastEvaluated:
+                  type: string
+                  format: date-time
+                  description: Timestamp of last constraint evaluation.
+                conditions:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      status:
+                        type: string
+                        enum: ["True", "False", "Unknown"]
+                      lastTransitionTime:
+                        type: string
+                        format: date-time
+                      reason:
+                        type: string
+                      message:
+                        type: string
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - name: Max-dI/dt
+          type: number
+          jsonPath: .spec.electrical.maxDIDT
+          description: Maximum dI/dt limit (A/s)
+        - name: Min-cos(θ)
+          type: number
+          jsonPath: .spec.electrical.minCosTheta
+          description: Minimum power factor
+        - name: Max-THD
+          type: number
+          jsonPath: .spec.electrical.maxTHD
+          description: Max THD (%)
+        - name: Max-Temp
+          type: number
+          jsonPath: .spec.thermal.maxTempC
+          description: Max temperature (°C)
+        - name: Nodes
+          type: integer
+          jsonPath: .status.activeNodes
+        - name: Violations
+          type: integer
+          jsonPath: .status.violationCount
+        - name: Age
+          type: date
+          jsonPath: .metadata.creationTimestamp

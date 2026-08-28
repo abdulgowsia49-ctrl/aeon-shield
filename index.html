@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An immersive fully 3D interactive website experience built with Three.js featuring cosmic particles, interactive geometry, and stunning visual effects.">
+    <title>Nexus — Immersive 3D Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 3D Canvas Container -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-logo">
+            <span class="logo-icon">◆</span>
+            <span class="logo-text">NEXUS</span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#showcase" class="nav-link">Showcase</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <a href="#hero" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#features" class="mobile-link">Features</a>
+        <a href="#showcase" class="mobile-link">Showcase</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Content Overlay -->
+    <main id="content">
+
+        <!-- Hero Section -->
+        <section id="hero" class="section hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">✦ NEXT-GEN WEB EXPERIENCE</div>
+                <h1 class="hero-title">
+                    <span class="title-line">Welcome to the</span>
+                    <span class="title-line gradient-text">Third Dimension</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Immerse yourself in a world where web meets reality.
+                    Scroll to explore the depth of interactive 3D design.
+                </p>
+                <div class="hero-cta">
+                    <a href="#about" class="btn btn-primary">
+                        <span>Explore Now</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                    </a>
+                    <a href="#features" class="btn btn-ghost">Learn More</a>
+                </div>
+                <div class="scroll-indicator">
+                    <div class="mouse">
+                        <div class="wheel"></div>
+                    </div>
+                    <span>Scroll to explore</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">ABOUT</span>
+                    <h2 class="section-title">Built for the <span class="gradient-text">Future</span></h2>
+                    <p class="section-desc">We push the boundaries of what's possible on the web, creating experiences that blur the line between digital and physical reality.</p>
+                </div>
+                <div class="about-grid">
+                    <div class="glass-card reveal-card" data-delay="0">
+                        <div class="card-icon">🎨</div>
+                        <h3>Immersive Design</h3>
+                        <p>Every pixel is crafted with intention. Our 3D environments respond to your movements, creating a deeply personal experience.</p>
+                        <div class="card-number">01</div>
+                    </div>
+                    <div class="glass-card reveal-card" data-delay="1">
+                        <div class="card-icon">⚡</div>
+                        <h3>Lightning Fast</h3>
+                        <p>Powered by WebGL and GPU-accelerated rendering, delivering silky smooth 60fps performance across all devices.</p>
+                        <div class="card-number">02</div>
+                    </div>
+                    <div class="glass-card reveal-card" data-delay="2">
+                        <div class="card-icon">🌐</div>
+                        <h3>Web Native</h3>
+                        <p>No plugins, no downloads. Pure web technology that works in any modern browser, on any device, anywhere.</p>
+                        <div class="card-number">03</div>
+                    </div>
+                    <div class="glass-card reveal-card" data-delay="3">
+                        <div class="card-icon">🔮</div>
+                        <h3>Interactive</h3>
+                        <p>Move your mouse, scroll, click — every interaction transforms the world around you in real time.</p>
+                        <div class="card-number">04</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section features-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">FEATURES</span>
+                    <h2 class="section-title">Powered by <span class="gradient-text">Innovation</span></h2>
+                    <p class="section-desc">Cutting-edge technologies converge to create something extraordinary.</p>
+                </div>
+                <div class="features-list">
+                    <div class="feature-row reveal-card" data-delay="0">
+                        <div class="feature-index">01</div>
+                        <div class="feature-content">
+                            <h3>Real-Time 3D Rendering</h3>
+                            <p>WebGL-powered Three.js scenes with dynamic lighting, shadows, and post-processing effects running at native performance.</p>
+                        </div>
+                        <div class="feature-visual">
+                            <div class="feature-orb orb-1"></div>
+                        </div>
+                    </div>
+                    <div class="feature-row reveal-card" data-delay="1">
+                        <div class="feature-index">02</div>
+                        <div class="feature-content">
+                            <h3>Particle Physics Engine</h3>
+                            <p>Thousands of particles simulated in real-time, creating cosmic environments that react to user interaction and scroll position.</p>
+                        </div>
+                        <div class="feature-visual">
+                            <div class="feature-orb orb-2"></div>
+                        </div>
+                    </div>
+                    <div class="feature-row reveal-card" data-delay="2">
+                        <div class="feature-index">03</div>
+                        <div class="feature-content">
+                            <h3>Scroll-Driven Cinematics</h3>
+                            <p>The camera navigates through 3D space as you scroll, creating a cinematic journey through each section of content.</p>
+                        </div>
+                        <div class="feature-visual">
+                            <div class="feature-orb orb-3"></div>
+                        </div>
+                    </div>
+                    <div class="feature-row reveal-card" data-delay="3">
+                        <div class="feature-index">04</div>
+                        <div class="feature-content">
+                            <h3>Responsive 3D Adaptation</h3>
+                            <p>The entire 3D experience gracefully adapts to any screen size, from ultrawide monitors to mobile phones.</p>
+                        </div>
+                        <div class="feature-visual">
+                            <div class="feature-orb orb-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Showcase Section -->
+        <section id="showcase" class="section showcase-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">SHOWCASE</span>
+                    <h2 class="section-title">Visual <span class="gradient-text">Gallery</span></h2>
+                    <p class="section-desc">A collection of moments captured from our 3D universe.</p>
+                </div>
+                <div class="showcase-grid">
+                    <div class="showcase-card reveal-card" data-delay="0">
+                        <div class="showcase-visual" id="showcase-1">
+                            <div class="showcase-overlay">
+                                <span class="showcase-label">Cosmic Particles</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="showcase-card showcase-tall reveal-card" data-delay="1">
+                        <div class="showcase-visual" id="showcase-2">
+                            <div class="showcase-overlay">
+                                <span class="showcase-label">Geometric Forms</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="showcase-card reveal-card" data-delay="2">
+                        <div class="showcase-visual" id="showcase-3">
+                            <div class="showcase-overlay">
+                                <span class="showcase-label">Light Trails</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="showcase-card showcase-wide reveal-card" data-delay="3">
+                        <div class="showcase-visual" id="showcase-4">
+                            <div class="showcase-overlay">
+                                <span class="showcase-label">Nebula Worlds</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">CONTACT</span>
+                    <h2 class="section-title">Let's Create <span class="gradient-text">Together</span></h2>
+                    <p class="section-desc">Ready to bring your ideas into the third dimension? Reach out and let's make something extraordinary.</p>
+                </div>
+                <div class="contact-wrapper">
+                    <form id="contact-form" class="glass-card contact-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Send Message</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13"/></svg>
+                        </button>
+                    </form>
+                    <div class="contact-info">
+                        <div class="info-card glass-card">
+                            <div class="info-icon">📍</div>
+                            <h4>Location</h4>
+                            <p>The Digital Universe</p>
+                        </div>
+                        <div class="info-card glass-card">
+                            <div class="info-icon">📧</div>
+                            <h4>Email</h4>
+                            <p>hello@nexus3d.dev</p>
+                        </div>
+                        <div class="info-card glass-card">
+                            <div class="info-icon">🌍</div>
+                            <h4>Global</h4>
+                            <p>Available Worldwide</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="footer" class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">◆</span>
+                    <span class="logo-text">NEXUS</span>
+                </div>
+                <p class="footer-text">Crafted with Three.js & imagination</p>
+                <div class="footer-links">
+                    <a href="#hero">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#features">Features</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
